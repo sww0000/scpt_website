@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SoCal College Poker Tournament</title>
+<meta name="description" content="SoCal College Poker Tournament, April 17-18, 2027 in Los Angeles. Hosted by Harvey Mudd College Poker.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#120a10">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/gilda-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>
+// Decide before first paint whether the opening film plays: on arrival and on reload, not when moving between pages.
+(function(){var r=document.documentElement;try{var n=performance.getEntriesByType('navigation')[0],seen=sessionStorage.getItem('scpt-intro');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||(location.hash&&!/^#intro-/.test(location.hash))||(!/^#intro-/.test(location.hash)&&seen&&!(n&&n.type==='reload')))return}catch(e){}
+r.classList.add('film-on');window.__filmGuard=setTimeout(function(){r.classList.remove('film-on')},9000)})();
+</script>
+</head>
+<body>
+<a class="jump" href="#main">Skip to content</a>
+<div class="film" role="dialog" aria-label="Opening film"><canvas aria-hidden="true"></canvas><img class="film-mark" src="assets/logo/scpt-mark.svg" alt=""><button type="button">Skip intro</button></div>
+<header class="top">
+  <a class="home" href="index.html" aria-label="SCPT home"><img src="assets/logo/scpt-mark.svg" alt="" width="48" height="52"></a>
+  <nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="tutorial.html">Tutorial</a></nav>
+  <a class="btn" href="#register">Register</a>
+</header>
+<main id="main">
+<section class="hero">
+  <img class="sky" src="assets/art/la.webp" alt="" width="1994" height="1187">
+  <div class="wrap">
+    <img class="crest" src="assets/logo/scpt-mark.svg" alt="SCPT" width="384" height="414">
+    <div class="title">
+      <h1><img src="assets/logo/scpt-wordmark.svg" alt="SoCal College Poker Tournament" width="706" height="122"></h1>
+      <p class="when">April 17-18, 2027 @ Los Angeles, CA</p>
+      <p>Hosted by Harvey Mudd College Poker</p>
+      <div class="acts"><a class="btn" href="#register">Register</a><a class="btn line" href="tutorial.html">Learn to play</a></div>
+    </div>
+    <button type="button" class="again" data-replay><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.4"/><path d="M3.5 3.6v4.8h4.8"/></svg>Replay intro</button>
+  </div>
+</section>
+<div class="strip">
+  <dl class="facts wrap">
+    <div><dt>Prizes</dt><dd class="tba" data-fill="prizes">To be announced</dd></div>
+    <div><dt>Format</dt><dd class="tba" data-fill="format">To be announced</dd></div>
+    <div><dt>Entry</dt><dd class="tba" data-fill="entry">To be announced</dd></div>
+    <div><dt>Who can enter</dt><dd class="tba" data-fill="eligibility">To be announced</dd></div>
+  </dl>
+</div>
+
+<section class="band" id="register">
+  <div class="wrap two">
+    <div><h2>Register</h2>
+      <p>College players from across the US meet in Los Angeles for two days of No-Limit Hold’em. Entry is free, hotel and travel are covered, and there is time set aside to meet the sponsors.</p>
+      <div class="acts"><a class="btn" role="link" aria-disabled="true" data-register="Register now">Opens soon</a><p data-register-note>Check back here for the sign-up link.</p></div>
+    </div>
+    <dl class="list">
+      <div><dt>Applications close</dt><dd>February 7, 11:59 PM PST<small id="days" hidden></small></dd></div>
+      <div><dt>Tournament</dt><dd>April 17-18, 2027</dd></div>
+      <div><dt>City</dt><dd>Los Angeles, California</dd></div>
+      <div><dt>Venue</dt><dd class="tba" data-fill="venue">To be announced</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band" id="sponsors">
+  <div class="wrap">
+    <h2>Sponsors</h2>
+    <div id="sponsor-wall"></div>
+    <p class="note" data-mail hidden>To sponsor the tournament, write to <span></span>.</p>
+  </div>
+</section>
+
+<section class="band learn">
+  <div class="wrap two">
+    <div><h2>New to poker?</h2><p>Play through a full hand of Texas Hold’em, learn which hands win, and practice until you can spot them.</p><div class="acts"><a class="btn line" href="tutorial.html">Open the tutorial</a></div></div>
+    <div class="fan" id="fan" aria-hidden="true"></div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <a class="home" href="index.html" aria-label="SCPT home"><img src="assets/logo/scpt-mark.svg" alt="" width="74" height="80"></a>
+    <p>SoCal College Poker Tournament<br>Hosted by Harvey Mudd College Poker<span data-mail hidden><br><span></span></span></p>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="tutorial.html">Tutorial</a><button type="button" id="replay" data-replay>Replay intro</button></nav>
+  </div>
+</footer>
+<script src="js/config.js"></script>
+<script src="js/cards.js"></script>
+<script>document.getElementById('fan').innerHTML=['Th','Jh','Qh','Kh','Ah'].map(function(c,i){return Cards.svg(c).replace('<svg','<svg style="--i:'+(i-2)+'"')}).join('')</script>
+<script src="js/site.js"></script>
+<script type="module" src="js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How to play tournament poker</title>
+<meta name="description" content="Learn Texas Hold’em for the SoCal College Poker Tournament: play through a hand, learn the rankings, practice picking the winner.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#120a10">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/gilda-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="jump" href="#main">Skip to content</a>
+<header class="top">
+  <a class="home" href="index.html" aria-label="SCPT home"><img src="assets/logo/scpt-mark.svg" alt="" width="48" height="52"></a>
+  <nav aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="tutorial.html" aria-current="page">Tutorial</a></nav>
+  <a class="btn" href="index.html#register">Register</a>
+</header>
+<main id="main">
+<section class="lead short">
+  <div class="wrap"><h1>How to play</h1><p>Texas Hold’em from the first deal to the final table. Step through a hand below, then test yourself.</p>
+  <nav class="jumps" aria-label="On this page"><a href="#ranks">Hand rankings</a><a href="#quiz">Practice</a><a href="#moves">Betting</a><a href="#levels">Blinds</a><a href="#manners">Table manners</a></nav></div>
+</section>
+
+<section class="play band" id="play" aria-label="Play through a hand">
+  <div class="wrap">
+    <div class="felt" id="felt"></div>
+    <div class="say"><div aria-live="polite"><h2 id="say-title"></h2><p id="say-text"></p></div>
+      <div class="steps"><button type="button" class="step" id="prev">Back</button><button type="button" class="step go" id="next">Next</button><div class="dots" id="dots"></div></div></div>
+  </div>
+</section>
+
+<section class="ranks band" id="ranks">
+  <div class="wrap"><div class="head"><h2>Hand rankings</h2><p>Your hand is the best five cards out of seven: your two plus the five on the board. Odds shown are for five cards dealt at random.</p></div><ol><li><div class="five" data-cards="Th Jh Qh Kh Ah" data-live="5"></div><div><h3>Royal flush</h3><p>Ten to ace, all one suit.</p><small>1 in 649,740</small></div></li><li><div class="five" data-cards="5s 6s 7s 8s 9s" data-live="5"></div><div><h3>Straight flush</h3><p>Five in a row, all one suit.</p><small>1 in 72,193</small></div></li><li><div class="five" data-cards="Qs Qh Qd Qc 7d" data-live="4"></div><div><h3>Four of a kind</h3><p>All four cards of one rank.</p><small>1 in 4,165</small></div></li><li><div class="five" data-cards="Ks Kh Kd 4c 4h" data-live="5"></div><div><h3>Full house</h3><p>Three of a kind plus a pair.</p><small>1 in 694</small></div></li><li><div class="five" data-cards="Ad Jd 9d 6d 3d" data-live="5"></div><div><h3>Flush</h3><p>Five of one suit, in any order.</p><small>1 in 509</small></div></li><li><div class="five" data-cards="6h 7c 8d 9s Th" data-live="5"></div><div><h3>Straight</h3><p>Five in a row, mixed suits. The ace can be high or low.</p><small>1 in 255</small></div></li><li><div class="five" data-cards="8s 8h 8c Kd 2s" data-live="3"></div><div><h3>Three of a kind</h3><p>Three cards of one rank.</p><small>1 in 47</small></div></li><li><div class="five" data-cards="Jh Js 5d 5c Ah" data-live="4"></div><div><h3>Two pair</h3><p>Two cards of one rank and two of another.</p><small>1 in 21</small></div></li><li><div class="five" data-cards="Ts Td Ac 7h 4s" data-live="2"></div><div><h3>One pair</h3><p>Two cards of one rank.</p><small>1 in 2.4</small></div></li><li><div class="five" data-cards="Ah Qc 9s 6d 3c" data-live="1"></div><div><h3>High card</h3><p>None of the above. Your highest card plays.</p><small>1 in 2</small></div></li></ol></div>
+</section>
+
+<section class="quiz band" id="quiz">
+  <div class="wrap"><h2>Which hand wins?</h2><p>Every deal is random. Pick the player with the better five cards, or call a split pot.</p>
+    <div id="deal"></div><div class="verdict" id="verdict" aria-live="polite"></div></div>
+</section>
+
+<section class="moves band" id="moves">
+  <div class="wrap"><h2>What you can do on your turn</h2>
+    <dl><div><dt>Check</dt><dd>Pass without betting. Only allowed when nobody has bet in this round.</dd></div><div><dt>Bet</dt><dd>Put the first chips in. Everyone after you must match it, raise it or fold.</dd></div><div><dt>Call</dt><dd>Match the current bet to stay in the hand.</dd></div><div><dt>Raise</dt><dd>Make the bet bigger. The raise must be at least as large as the last bet or raise.</dd></div><div><dt>Fold</dt><dd>Give up your cards and anything you have already put in.</dd></div><div><dt>All in</dt><dd>Bet everything you have. You can win only as much from each player as you put in; extra bets go to a side pot.</dd></div></dl></div>
+</section>
+
+<section class="levels band" id="levels">
+  <div class="wrap"><div><h2>Why the blinds keep rising</h2><p>Everyone starts a tournament with the same stack. The two forced bets, called blinds, go up on a timer, so waiting for perfect cards gets more expensive each level.</p><p>When you run out of chips, you are out. As players leave, tables combine until one final table remains. The last player with chips wins.</p></div>
+  <div><ul class="bars" aria-label="Example blind levels"><li><span>Level 1</span><i style="width:3.3%"></i><b>100 / 200</b></li><li><span>Level 2</span><i style="width:6.7%"></i><b>200 / 400</b></li><li><span>Level 3</span><i style="width:10.0%"></i><b>300 / 600</b></li><li><span>Level 4</span><i style="width:16.7%"></i><b>500 / 1,000</b></li><li><span>Level 5</span><i style="width:33.3%"></i><b>1,000 / 2,000</b></li><li><span>Level 6</span><i style="width:50.0%"></i><b>1,500 / 3,000</b></li><li><span>Level 7</span><i style="width:66.7%"></i><b>2,000 / 4,000</b></li><li><span>Level 8</span><i style="width:100.0%"></i><b>3,000 / 6,000</b></li></ul><small>Example levels only. This is not the SCPT structure.</small></div></div>
+</section>
+
+<section class="manners band" id="manners">
+  <div class="wrap"><h2>Table manners</h2>
+    <ul><li><b>Wait for your turn</b>Acting early gives other players information they should not have.</li><li><b>Say it out loud</b>“Raise” or “call” is clearer than chips alone, and what you say first is binding.</li><li><b>Bet in one motion</b>Put all your chips in together. Going back to your stack for more is a string bet and may not count.</li><li><b>Keep big chips in front</b>Opponents are entitled to see roughly how much you have.</li><li><b>Guard your cards</b>Keep them on the table and under a chip or your hand until the hand ends.</li><li><b>One player to a hand</b>Do not discuss a hand, even one you folded, while others are still playing it.</li></ul></div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <a class="home" href="index.html" aria-label="SCPT home"><img src="assets/logo/scpt-mark.svg" alt="" width="74" height="80"></a>
+    <p>SoCal College Poker Tournament<br>Hosted by Harvey Mudd College Poker<span data-mail hidden><br><span></span></span></p>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="tutorial.html">Tutorial</a></nav>
+  </div>
+</footer>
+<script src="js/config.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/site.js"></script>
+<script src="js/tutorial.js"></script>
+</body>
+</html>
