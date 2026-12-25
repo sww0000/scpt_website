@@ -5,6 +5,6 @@
 
 The playing cards and logo redraw were made for this site.
 
-`assets/art/la.webp` is the Los Angeles photo from the original SCPT site.
+`assets/art/la.avif` and `assets/art/la.webp` are the Los Angeles photo from the original SCPT site.
 
-Sponsor logos in `assets/sponsors/` are trademarks of their owners. Sources: Flow Traders, Susquehanna, Jane Street and Optiver from their official sites; Citadel, Hudson River Trading and Jump Trading from Wikimedia Commons; GTS from the original SCPT site (background removed).
+Sponsor logos in `assets/sponsors/` are trademarks of their owners. They are the image files from the original SCPT site, unaltered except for trimming the blank space around them.

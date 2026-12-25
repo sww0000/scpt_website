@@ -13,18 +13,20 @@ window.SCPT = {
 
   intro: 'cards',               // opening film: 'cards', or the unused 'chipset', 'weave' and 'spin'
 
-  // Put logos (SVG where possible) in assets/sponsors/ and set logo to the file. Without one the name stands in.
-  // Tiles are cream, for logos in their normal colours. Add dark: true for a white logo that needs a dark tile.
-  // { tier: 'gold', name: 'Sponsor', logo: 'assets/sponsors/file.svg', url: 'https://…' }
+  // Use the logo files the sponsors supplied, in assets/sponsors/. Without a logo the name stands in.
+  // Cards are pale and tinted by tier. Add blend: true if the logo file has a solid white background, so no white box
+  // shows, or dark: true for a white logo that needs a dark card.
+  // With a url, the logo zooms on hover and links to the sponsor's site in a new tab.
+  // { tier: 'gold', name: 'Sponsor', logo: 'assets/sponsors/file.png', url: 'https://…' }
   sponsors: [
-    { tier: 'gold', name: 'Citadel', logo: 'assets/sponsors/citadel.svg' },
-    { tier: 'gold', name: 'Jane Street', logo: 'assets/sponsors/jane-street.svg' },
-    { tier: 'gold', name: 'Jump Trading', logo: 'assets/sponsors/jump-trading.svg' },
-    { tier: 'gold', name: 'Hudson River Trading', logo: 'assets/sponsors/hudson-river-trading.svg' },
-    { tier: 'silver', name: 'GTS', logo: 'assets/sponsors/gts.png' },
-    { tier: 'silver', name: 'Optiver', logo: 'assets/sponsors/optiver.svg' },
-    { tier: 'silver', name: 'Flow Traders', logo: 'assets/sponsors/flow-traders.svg', dark: true },
-    { tier: 'bronze', name: 'Susquehanna', logo: 'assets/sponsors/susquehanna.svg', dark: true }
+    { tier: 'gold', name: 'Citadel and Citadel Securities', logo: 'assets/sponsors/citadel.png', url: 'https://www.citadel.com/' },
+    { tier: 'gold', name: 'Jane Street', logo: 'assets/sponsors/jane-street.png', url: 'https://www.janestreet.com/' },
+    { tier: 'gold', name: 'Jump Trading', logo: 'assets/sponsors/jump-trading.png', url: 'https://www.jumptrading.com/', blend: true },
+    { tier: 'gold', name: 'Hudson River Trading', logo: 'assets/sponsors/hudson-river-trading.png', url: 'https://www.hudsonrivertrading.com/' },
+    { tier: 'silver', name: 'GTS', logo: 'assets/sponsors/gts.png', url: 'https://gtsx.com/', blend: true },
+    { tier: 'silver', name: 'Optiver', logo: 'assets/sponsors/optiver.png', url: 'https://www.optiver.com/' },
+    { tier: 'bronze', name: 'Flow Traders', logo: 'assets/sponsors/flow-traders.png', url: 'https://www.flowtraders.com/' },
+    { tier: 'bronze', name: 'Susquehanna', logo: 'assets/sponsors/susquehanna.png', url: 'https://sig.com/' }
   ],
 
   // Optional. The organiser section on the About page appears once this has entries.

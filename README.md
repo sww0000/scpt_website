@@ -20,10 +20,10 @@ From this folder, run the command below and open http://localhost:4173. Opening 
 | To change | Edit |
 | --- | --- |
 | Registration link, venue, prizes, format, entry, eligibility, deadline, contact email | `js/config.js` |
-| Sponsors | Put SVGs in `assets/sponsors/` and set `logo` in `js/config.js`. `tier` is gold, silver or bronze and sets the tile size. Add `dark: true` for a white logo |
+| Sponsors | Put the logo files the sponsors supplied in `assets/sponsors/`, then set `logo` and `url` in `js/config.js`. Do not recolor or redraw them. `tier` is gold, silver or bronze and sets the card size and tint. Add `blend: true` for a file with a solid white background, or `dark: true` for a white logo |
 | Organizers on the About page | `team` in `js/config.js` |
 | Logo | Replace `scpt-mark.svg`, `scpt-wordmark.svg` and `favicon.svg` in `assets/logo/`, keeping the names |
-| Home page photo | Replace `assets/art/la.webp`, ideally with the original file at 2880 px wide or more. `assets/art/backdrop.webp` is a blurred 1280x720 crop of it, used behind the intro |
+| Home page photo | Replace both `assets/art/la.avif` (used by current browsers) and `assets/art/la.webp` (for older ones), ideally from the original file at 2880 px wide or more. `assets/art/backdrop.webp` is a blurred 1280x720 crop of it, used behind the intro |
 | Dates and page copy | `index.html`, `about.html`, `tutorial.html`  |
 
 The 3D chips draw their faces from `js/chip-face.js`. If the final logo differs from this redraw, update those paths too so the chips still dissolve cleanly into it.
