@@ -32,7 +32,8 @@ img,svg{display:block;max-width:100%}ul,ol,dl,dd{margin:0;padding:0;list-style:n
 /* hero: the LA photo with the logo in front. Every size and gap is a share of the photo's height (--z), measured from the original site */
 .hero{--z:max(100vh - 72px,540px);--z:max(100svh - 72px,540px);position:relative;padding:72px var(--gut) 0;overflow:clip;isolation:isolate;text-align:center}
 .hero .sky{position:absolute;left:0;top:72px;width:100%;height:calc(100% - 72px);object-fit:cover;object-position:50% 50%;z-index:-2}
-.hero::after{content:"";position:absolute;inset:72px 0 0;z-index:-1;background:radial-gradient(ellipse max(24vw,250px) 25% at 50% 70%,rgba(52,14,44,.5),rgba(52,14,44,0))}
+/* over the photo: a soft shade behind the title, and the lower third melting into the page colour */
+.hero::after{content:"";position:absolute;inset:72px 0 0;z-index:-1;background:linear-gradient(rgba(18,10,16,0) 66%,rgba(18,10,16,0.06) 73%,rgba(18,10,16,0.24) 80%,rgba(18,10,16,0.52) 86%,rgba(18,10,16,0.82) 93%,rgba(18,10,16,0.96) 97%,var(--ground)),radial-gradient(ellipse max(24vw,250px) 25% at 50% 70%,rgba(52,14,44,.5),rgba(52,14,44,0))}
 .hero .wrap{min-height:var(--z);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:start;justify-items:center}
 /* replay icon: top right corner of the photo, with a tight shade so white shows on the pale sky.
    The arrow is 13px inside its button, so its right edge lines up with Register in the bar above */
