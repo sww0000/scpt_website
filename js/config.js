@@ -1,6 +1,6 @@
 // Everything organisers need to change lives here. Anything left as null shows as "To be announced".
 window.SCPT = {
-  registerUrl: null,            // the sign-up form, for example 'https://…'
+  registerUrl: 'https://forms.gle/G3FxTgBcbCebUuhD8',   // the sign-up form; null shows "Opens soon"
   contactEmail: null,           // shown in the footer and under the sponsors
   venue: null,                  // building or address
 
