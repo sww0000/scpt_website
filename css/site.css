@@ -135,7 +135,7 @@ dt{color:var(--soft);font-size:16px}.facts dd{font:400 clamp(20px,1.7vw,24px)/1.
   .felt{aspect-ratio:1/1.12}.felt::before{inset:12% 3% 15%}.seat{width:33cqw}.seat .hold .card{width:11cqw}.seat.me .hold .card{width:15cqw}.board .card,.board span{width:12.6cqw}.pot{top:55%}.button{width:7cqw;height:7cqw;font-size:4cqw}
   .moves dl,.manners ul{grid-template-columns:minmax(0,1fr)}.ranks li{grid-template-columns:132px minmax(0,1fr)}
   .list div{grid-template-columns:8em minmax(0,1fr)}
-  .gold{--h:112px}.silver{--n:2;--h:84px}.bronze{--n:3;--h:60px}.tier ul{gap:10px}.tier li>*{padding:0 8px}
+  .gold{--h:112px}.silver{--n:2;--h:84px}.bronze{--h:60px}.bronze ul{grid-template-columns:repeat(auto-fill,128px)}.tier ul{gap:10px}.tier li>*{padding:0 8px}
   .top{gap:6px;padding-inline:14px}.top .home img{height:42px}.top nav a{padding:0 7px;font-size:16px}.top nav a[href^="index"]{display:none}.top .btn{padding:0 14px;font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

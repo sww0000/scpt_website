@@ -23,7 +23,7 @@ window.SCPT = {
     { tier: 'gold', name: 'Hudson River Trading', logo: null },
     { tier: 'silver', name: 'GTS', logo: null },
     { tier: 'silver', name: 'Optiver', logo: null },
-    { tier: 'bronze', name: 'Flow Traders', logo: null },
+    { tier: 'silver', name: 'Flow Traders', logo: null },
     { tier: 'bronze', name: 'Susquehanna', logo: null }
   ],
 
