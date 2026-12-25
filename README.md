@@ -20,7 +20,7 @@ From this folder, run the command below and open http://localhost:4173. Opening 
 | To change | Edit |
 | --- | --- |
 | Registration link, venue, prizes, format, entry, eligibility, deadline, contact email | `js/config.js` |
-| Sponsors | Put the logo files the sponsors supplied in `assets/sponsors/`, then set `logo` and `url` in `js/config.js`. Do not recolor or redraw them. `tier` is gold, silver or bronze and sets the card size and tint. Add `blend: true` for a file with a solid white background, or `dark: true` for a white logo |
+| Sponsors | Put the logo files the sponsors supplied in `assets/sponsors/`, then set `logo` and `url` in `js/config.js`. Do not recolor or redraw them. `size` and `nudge` make a logo look as large and as centered as the others. `tier` is gold, silver or bronze and sets the card size and tint. Add `blend: true` for a file with a solid white background, or `dark: true` for a white logo |
 | Organizers on the About page | `team` in `js/config.js` |
 | Logo | Replace `scpt-mark.svg`, `scpt-wordmark.svg` and `favicon.svg` in `assets/logo/`, keeping the names |
 | Home page photo | Replace both `assets/art/la.avif` (used by current browsers) and `assets/art/la.webp` (for older ones), ideally from the original file at 2880 px wide or more. `assets/art/backdrop.webp` is a blurred 1280x720 crop of it, used behind the intro |

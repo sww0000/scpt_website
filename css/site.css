@@ -57,8 +57,9 @@ dt{color:var(--soft);font-size:16px}.facts dd{font:400 clamp(20px,1.7vw,24px)/1.
 .tier{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,4.6fr);gap:14px clamp(20px,3vw,48px);margin-top:clamp(32px,4vw,52px)}
 .tier h3{font-size:28px;border-top:1px solid;padding-top:12px}.gold h3{color:var(--gold)}.silver h3{color:var(--silver)}.bronze h3{color:var(--bronze)}
 .tier ul{display:grid;gap:16px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
-.tier li>*{display:grid;place-items:center;height:var(--h);padding:0 11%;background:radial-gradient(ellipse 70% 90% at 18% 0%,var(--a),transparent 75%),linear-gradient(150deg,var(--m),var(--z) 72%);box-shadow:inset 0 0 0 1px var(--e),0 10px 28px rgba(0,0,0,.35);color:var(--ink);border-radius:8px;text-decoration:none;isolation:isolate}.tier li.dark>*{background:var(--panel);color:var(--cream);box-shadow:inset 0 0 0 1px var(--line)}
-.bronze li>*{padding:0 8%}.tier img{max-width:100%;max-height:calc(var(--h)*.54);width:auto;height:auto;transition:transform .25s ease-out}
+.tier li>*{display:grid;place-items:center;height:var(--h);background:radial-gradient(ellipse 70% 90% at 18% 0%,var(--a),transparent 75%),linear-gradient(150deg,var(--m),var(--z) 72%);box-shadow:inset 0 0 0 1px var(--e),0 10px 28px rgba(0,0,0,.35);color:var(--ink);border-radius:8px;text-decoration:none;isolation:isolate}.tier li.dark>*{background:var(--panel);color:var(--cream);box-shadow:inset 0 0 0 1px var(--line)}
+/* a logo's --s is its share of the card's width, chosen so all of them look the same size; --x and --y center what the eye sees */
+.tier img{width:calc(var(--h)*2.4*var(--k,1)*var(--s,.6));max-width:80%;height:auto;translate:var(--x,0) var(--y,0);transition:transform .25s ease-out}.tier b{padding:0 8%}
 /* for a logo file with a white background: the white takes on the card behind it, the file is not changed */
 .tier .blend img{mix-blend-mode:multiply}.tier a:focus-visible img{transform:scale(1.08)}.tier b{font:400 var(--f)/1.15 var(--serif);text-align:center}
 .gold{--a:#e6c985;--m:#f2e2c0;--z:#fcf5e6;--e:rgba(232,194,106,.85);--n:2;--h:clamp(144px,15vw,192px);--f:clamp(23px,2.5vw,34px)}.silver{--a:#bbc2d0;--m:#d9dde6;--z:#f4f5f9;--e:rgba(201,206,216,.9);--n:3;--h:clamp(96px,9.4vw,122px);--f:clamp(19px,1.8vw,24px)}.bronze{--a:#dfad88;--m:#efd3bf;--z:#faefe6;--e:rgba(214,147,95,.8);--n:4;--h:clamp(72px,6.8vw,86px);--f:clamp(15px,1.35vw,18px)}
@@ -150,7 +151,7 @@ dt{color:var(--soft);font-size:16px}.facts dd{font:400 clamp(20px,1.7vw,24px)/1.
   .felt{aspect-ratio:1/1.12}.felt::before{inset:12% 3% 15%}.seat{width:33cqw}.seat .hold .card{width:11cqw}.seat.me .hold .card{width:15cqw}.board .card,.board span{width:12.6cqw}.pot{top:55%}.button{width:7cqw;height:7cqw;font-size:4cqw}
   .moves dl,.manners ul,.rules{grid-template-columns:minmax(0,1fr)}.ranks li{grid-template-columns:132px minmax(0,1fr)}
   .list div{grid-template-columns:8em minmax(0,1fr)}
-  .gold{--h:112px}.silver{--n:2;--h:84px}.bronze{--h:60px}.bronze ul{grid-template-columns:repeat(2,minmax(0,150px))}.tier ul{gap:10px}.tier li>*{padding:0 8px}.tier img{max-width:calc(100% - 14px)}.bronze img{max-width:calc(100% - 6px)}
+  .gold{--h:112px}.silver{--n:2;--h:84px}.bronze{--h:60px}.bronze ul{grid-template-columns:repeat(2,minmax(0,150px))}.tier ul{gap:10px}.gold{--k:.8}.silver{--k:.92}.bronze{--k:1.1}.tier img{max-width:84%}
   .top{gap:6px}.top .home img{height:42px}.top nav a{padding:0 7px;font-size:16px}.top nav a[href^="index"]{display:none}.top .btn{padding:0 14px;font-size:16px}
 }
 @media(max-width:359px){.seat b{padding-inline:.3em}}

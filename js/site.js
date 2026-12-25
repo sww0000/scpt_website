@@ -22,7 +22,7 @@
     const row = el('div', 'tier ' + tier), ul = el('ul'); row.append(el('h3', '', tier[0].toUpperCase() + tier.slice(1)), ul); wall.append(row);
     list.forEach(s => {
       const li = el('li', s.dark ? 'dark' : s.blend ? 'blend' : ''), box = el(s.url ? 'a' : 'span'); if (s.url) { box.href = s.url; box.target = '_blank'; box.rel = 'noopener'; box.setAttribute('aria-label', s.name + ' website, opens in a new tab'); }
-      if (s.logo) { const i = new Image(); i.src = s.logo; i.alt = s.name; box.append(i); } else box.append(el('b', '', s.name));
+      if (s.logo) { const i = new Image(); i.src = s.logo; i.alt = s.name; if (s.size) i.style.setProperty('--s', s.size); (s.nudge || []).forEach((v, n) => i.style.setProperty('--' + 'xy'[n], v + '%')); box.append(i); } else box.append(el('b', '', s.name));
       li.append(box); ul.append(li);
     });
   }
