@@ -28,14 +28,15 @@ img,svg{display:block;max-width:100%}ul,ol,dl,dd{margin:0;padding:0;list-style:n
 .top nav{display:flex;gap:clamp(4px,1.6vw,20px)}.top nav a{display:flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none}
 .top nav a:hover{color:var(--gold)}.top nav a[aria-current]{color:var(--gold)}
 .top .btn{min-height:42px;padding:0 20px}
-/* replay icon: in the bar's right margin, so the menu sits in the same place on every page */
-.again{position:absolute;right:max(0px,min(var(--gut),50vw - 590px)*.5 - 22px);top:0;bottom:0;display:grid;place-items:center;width:min(44px,max(var(--gut),50vw - 590px));padding:0;background:none;border:0;color:#fff;cursor:pointer;transition:color .2s}.again:hover{color:var(--gold)}
 
 /* hero: the LA photo with the logo in front. Every size and gap is a share of the photo's height (--z), measured from the original site */
 .hero{--z:max(100vh - 72px,540px);--z:max(100svh - 72px,540px);position:relative;padding:72px var(--gut) 0;overflow:clip;isolation:isolate;text-align:center}
 .hero .sky{position:absolute;left:0;top:72px;width:100%;height:calc(100% - 72px);object-fit:cover;object-position:50% 50%;z-index:-2}
 .hero::after{content:"";position:absolute;inset:72px 0 0;z-index:-1;background:radial-gradient(ellipse max(24vw,250px) 25% at 50% 70%,rgba(52,14,44,.5),rgba(52,14,44,0))}
 .hero .wrap{min-height:var(--z);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:start;justify-items:center}
+/* replay icon: top right corner of the photo, with a tight shade so white shows on the pale sky */
+.again{position:absolute;top:calc(72px + clamp(8px,1.4vw,20px));right:clamp(8px,1.6vw,24px);display:grid;place-items:center;width:48px;height:48px;padding:0;background:none;border:0;color:#fff;cursor:pointer}
+.again svg{width:28px;height:28px;stroke-width:2.2;filter:drop-shadow(0 0 1px rgba(50,10,30,.85)) drop-shadow(0 0 2.5px rgba(50,10,30,.7)) drop-shadow(0 2px 10px rgba(50,10,30,.5));transition:transform .2s}.again:hover svg{transform:scale(1.14)}
 .crest{height:clamp(170px,31svh,400px);width:auto}.hero .crest{height:calc(var(--z)*.303);margin-top:calc(var(--z)*.196);filter:drop-shadow(0 0 7px rgba(50,10,30,.34)) drop-shadow(0 14px 28px rgba(50,10,30,.38))}
 .hero .title{grid-area:2/1;width:100%}.title h1 img{width:min(100%,var(--z)*.472);height:auto;margin:calc(var(--z)*.05) auto 0;filter:drop-shadow(0 1px 9px rgba(52,14,44,.45))}
 .title p{font-size:clamp(17px,var(--z)*.0245,26px);line-height:1.4;margin-inline:auto;text-shadow:0 1px 9px rgba(52,14,44,.7)}.when{margin-top:calc(var(--z)*.07)}
@@ -136,7 +137,6 @@ dt{color:var(--soft);font-size:16px}.facts dd{font:400 clamp(20px,1.7vw,24px)/1.
   .moves dl,.manners ul{grid-template-columns:minmax(0,1fr)}.ranks li{grid-template-columns:132px minmax(0,1fr)}
   .list div{grid-template-columns:8em minmax(0,1fr)}
   .gold{--h:112px}.silver{--n:2;--h:84px}.bronze{--h:60px}.bronze ul{grid-template-columns:repeat(auto-fill,128px)}.tier ul{gap:10px}.tier li>*{padding:0 8px}
-  .top{gap:6px;padding-inline:14px}.top:has(.again){padding-right:46px}.again{right:2px;width:44px}.top .home img{height:42px}.top nav a{padding:0 7px;font-size:16px}.top nav a[href^="index"]{display:none}.top .btn{padding:0 14px;font-size:16px}
+  .top{gap:6px;padding-inline:14px}.top .home img{height:42px}.top nav a{padding:0 7px;font-size:16px}.top nav a[href^="index"]{display:none}.top .btn{padding:0 14px;font-size:16px}
 }
-@media(max-width:359px){.again{display:none}.top:has(.again){padding-right:14px}}      /* no room: the footer has a replay link too */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
