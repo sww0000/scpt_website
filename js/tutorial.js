@@ -34,6 +34,31 @@
   dots.onclick = e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); };
   go(0);
 
+  /* ---------- multi-table tournament ---------- */
+  // An example field of 72 with 20,000 chips each. seats lists how many sit at each table still running.
+  const CHIPS = 72 * 20000, STAGES = [
+    { n: 'Start', t: 'Every seat is full', x: 'Stacks are deep compared with the blinds, so you can wait for good spots. There is no need to win the tournament in the first hour.', seats: [8, 8, 8, 8, 8, 8, 8, 8, 8], sb: 100, bb: 200 },
+    { n: 'Middle', t: 'Tables start to break', x: 'As players bust, the staff close tables and move the people left into empty seats. Blinds now take a real bite, so folding forever stops working.', seats: [8, 8, 8, 8, 8], sb: 500, bb: 1000 },
+    { n: 'Bubble', t: 'One away from the money', x: 'With 13 left and 12 places paid, the next player out gets nothing. Short stacks tighten up, and big stacks can push them around.', seats: [7, 6], sb: 1000, bb: 2000 },
+    { n: 'Final table', t: 'The final table', x: 'The last players sit together. Each place higher is usually worth more than the one before, so watch the other stacks as closely as your cards.', seats: [8], sb: 2000, bb: 4000 },
+    { n: 'Heads-up', t: 'Two players left', x: 'You post a blind every hand and face one opponent, so far more hands are worth playing. One of you ends up with every chip in the room.', seats: [2], sb: 3000, bb: 6000 }
+  ];
+  const stages = $('#stages'), room = $('#room');
+  stages.innerHTML = STAGES.map((s, i) => `<button type="button" data-i="${i}">${s.n}</button>`).join('');
+  // the nine tables are drawn once, so seats can fade as the field shrinks
+  room.innerHTML = Array.from({ length: 9 }, () => `<div class="mini">${Array.from({ length: 8 }, (_, k) => { const a = k * Math.PI / 4; return `<i style="left:${50 + 42 * Math.sin(a)}%;top:${50 - 40 * Math.cos(a)}%"></i>`; }).join('')}</div>`).join('');
+  const stage = i => {
+    const s = STAGES[i], players = s.seats.reduce((a, b) => a + b), avg = Math.round(CHIPS / players), tables = s.seats.length;
+    [...room.children].forEach((t, k) => { t.classList.toggle('shut', k >= tables); [...t.children].forEach((d, j) => d.classList.toggle('on', j < (s.seats[k] || 0))); });
+    [...stages.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    room.setAttribute('aria-label', `${players} players at ${tables} of 9 tables`);
+    $('#mtt-title').textContent = s.t; $('#mtt-text').textContent = s.x;
+    $('#mtt-players').textContent = `${players} of 72`; $('#mtt-tables').textContent = tables;
+    $('#mtt-blinds').textContent = `${money(s.sb)} / ${money(s.bb)}`; $('#mtt-stack').textContent = `${money(avg)}, or ${Math.round(avg / s.bb)} big blinds`;
+  };
+  stages.onclick = e => { const b = e.target.closest('button'); if (b) stage(+b.dataset.i); };
+  stage(0);
+
   /* ---------- rankings ---------- */
   document.querySelectorAll('.five').forEach(f => { f.innerHTML = f.dataset.cards.split(' ').map((c, i) => Cards.svg(c, i < +f.dataset.live ? '' : 'dim')).join(''); });
 

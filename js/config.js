@@ -13,18 +13,18 @@ window.SCPT = {
 
   intro: 'cards',               // opening film: 'cards', or the unused 'chipset', 'weave' and 'spin'
 
-  // Put vector logos in assets/sponsors/ and set logo to the file. Until then the name stands in.
+  // Put logos (SVG where possible) in assets/sponsors/ and set logo to the file. Without one the name stands in.
   // Tiles are cream, for logos in their normal colours. Add dark: true for a white logo that needs a dark tile.
   // { tier: 'gold', name: 'Sponsor', logo: 'assets/sponsors/file.svg', url: 'https://…' }
   sponsors: [
-    { tier: 'gold', name: 'Citadel', logo: null },
-    { tier: 'gold', name: 'Jane Street', logo: null },
-    { tier: 'gold', name: 'Jump Trading', logo: null },
-    { tier: 'gold', name: 'Hudson River Trading', logo: null },
-    { tier: 'silver', name: 'GTS', logo: null },
-    { tier: 'silver', name: 'Optiver', logo: null },
-    { tier: 'silver', name: 'Flow Traders', logo: null },
-    { tier: 'bronze', name: 'Susquehanna', logo: null }
+    { tier: 'gold', name: 'Citadel', logo: 'assets/sponsors/citadel.svg' },
+    { tier: 'gold', name: 'Jane Street', logo: 'assets/sponsors/jane-street.svg' },
+    { tier: 'gold', name: 'Jump Trading', logo: 'assets/sponsors/jump-trading.svg' },
+    { tier: 'gold', name: 'Hudson River Trading', logo: 'assets/sponsors/hudson-river-trading.svg' },
+    { tier: 'silver', name: 'GTS', logo: 'assets/sponsors/gts.png' },
+    { tier: 'silver', name: 'Optiver', logo: 'assets/sponsors/optiver.svg' },
+    { tier: 'silver', name: 'Flow Traders', logo: 'assets/sponsors/flow-traders.svg', dark: true },
+    { tier: 'bronze', name: 'Susquehanna', logo: 'assets/sponsors/susquehanna.svg', dark: true }
   ],
 
   // Optional. The organiser section on the About page appears once this has entries.

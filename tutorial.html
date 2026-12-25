@@ -20,7 +20,7 @@
 <main id="main">
 <section class="lead short">
   <div class="wrap"><h1>How to play</h1><p>Texas Hold’em from the first deal to the final table. Step through a hand below, then test yourself.</p>
-  <nav class="jumps" aria-label="On this page"><a href="#ranks">Hand rankings</a><a href="#quiz">Practice</a><a href="#moves">Betting</a><a href="#levels">Blinds</a><a href="#manners">Table manners</a></nav></div>
+  <nav class="jumps" aria-label="On this page"><a href="#ranks">Hand rankings</a><a href="#quiz">Practice</a><a href="#moves">Betting</a><a href="#mtt">Tournaments (MTT)</a><a href="#levels">Blinds</a><a href="#manners">Table manners</a></nav></div>
 </section>
 
 <section class="play band" id="play" aria-label="Play through a hand">
@@ -45,8 +45,27 @@
     <dl><div><dt>Check</dt><dd>Pass without betting. Only allowed when nobody has bet in this round.</dd></div><div><dt>Bet</dt><dd>Put the first chips in. Everyone after you must match it, raise it or fold.</dd></div><div><dt>Call</dt><dd>Match the current bet to stay in the hand.</dd></div><div><dt>Raise</dt><dd>Make the bet bigger. The raise must be at least as large as the last bet or raise.</dd></div><div><dt>Fold</dt><dd>Give up your cards and anything you have already put in.</dd></div><div><dt>All in</dt><dd>Bet everything you have. You can win only as much from each player as you put in; extra bets go to a side pot.</dd></div></dl></div>
 </section>
 
+<section class="mtt band" id="mtt">
+  <div class="wrap">
+    <h2>Multi-table tournaments</h2>
+    <p>A tournament with more players than one table can seat is called a multi-table tournament, or MTT. Everyone starts with the same number of chips. When yours are gone, you are out, and the last player holding chips wins.</p>
+    <div class="stages" id="stages" role="group" aria-label="Stage of the tournament"></div>
+    <div class="run">
+      <div class="room" id="room" role="img"></div>
+      <div aria-live="polite">
+        <h3 id="mtt-title"></h3><p id="mtt-text"></p>
+        <dl class="list"><div><dt>Players left</dt><dd id="mtt-players"></dd></div><div><dt>Tables</dt><dd id="mtt-tables"></dd></div><div><dt>Blinds</dt><dd id="mtt-blinds"></dd></div><div><dt>Average stack</dt><dd id="mtt-stack"></dd></div></dl>
+      </div>
+    </div>
+    <p class="example">An example with 72 players, 20,000 chips each and 12 paid places. It is not the SCPT structure or payout.</p>
+    <h3>Rules that apply in an MTT</h3>
+    <ul class="rules"><li><b>Sit where you are drawn</b>Seats are assigned at random. When staff move you, take all your chips with you and keep them in plain view.</li><li><b>Chips stay on the table</b>Never pocket or hand over tournament chips. They have no cash value and only count while in play.</li><li><b>Be there for your cards</b>If you are away, your blinds are still posted and your hand is folded for you.</li><li><b>All in means cards up</b>Once someone is all in and the betting is finished, every player still in the hand shows their cards.</li><li><b>Two out in one hand</b>If two players at a table bust together, the one who started the hand with more chips finishes higher.</li><li><b>Hand for hand</b>Close to the money, all tables deal one hand at a time, so nobody gains a place by playing slowly.</li></ul>
+    <p class="example">Common tournament rules, in line with those of the Poker Tournament Directors Association. The tournament director has the final say on the day.</p>
+  </div>
+</section>
+
 <section class="levels band" id="levels">
-  <div class="wrap"><div><h2>Why the blinds keep rising</h2><p>Everyone starts a tournament with the same stack. The two forced bets, called blinds, go up on a timer, so waiting for perfect cards gets more expensive each level.</p><p>When you run out of chips, you are out. As players leave, tables combine until one final table remains. The last player with chips wins.</p></div>
+  <div class="wrap"><div><h2>Why the blinds keep rising</h2><p>Everyone starts a tournament with the same stack. The two forced bets, called blinds, go up on a timer, so waiting for perfect cards gets more expensive each level.</p><p>Count your stack in big blinds, not chips. The same 20,000 is 100 big blinds at the first level and about 3 at the last one shown here.</p></div>
   <div><ul class="bars" aria-label="Example blind levels"><li><span>Level 1</span><i style="width:3.3%"></i><b>100 / 200</b></li><li><span>Level 2</span><i style="width:6.7%"></i><b>200 / 400</b></li><li><span>Level 3</span><i style="width:10.0%"></i><b>300 / 600</b></li><li><span>Level 4</span><i style="width:16.7%"></i><b>500 / 1,000</b></li><li><span>Level 5</span><i style="width:33.3%"></i><b>1,000 / 2,000</b></li><li><span>Level 6</span><i style="width:50.0%"></i><b>1,500 / 3,000</b></li><li><span>Level 7</span><i style="width:66.7%"></i><b>2,000 / 4,000</b></li><li><span>Level 8</span><i style="width:100.0%"></i><b>3,000 / 6,000</b></li></ul><small>Example levels only. This is not the SCPT structure.</small></div></div>
 </section>
 
