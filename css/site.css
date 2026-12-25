@@ -28,18 +28,18 @@ img,svg{display:block;max-width:100%}ul,ol,dl,dd{margin:0;padding:0;list-style:n
 .top nav{display:flex;gap:clamp(4px,1.6vw,20px)}.top nav a{display:flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none}
 .top nav a:hover{color:var(--gold)}.top nav a[aria-current]{color:var(--gold)}
 .top .btn{min-height:42px;padding:0 20px}
+/* replay icon: in the bar's right margin, so the menu sits in the same place on every page */
+.again{position:absolute;right:max(0px,min(var(--gut),50vw - 590px)*.5 - 22px);top:0;bottom:0;display:grid;place-items:center;width:min(44px,max(var(--gut),50vw - 590px));padding:0;background:none;border:0;color:#fff;cursor:pointer;transition:color .2s}.again:hover{color:var(--gold)}
 
 /* hero: the LA photo with the logo in front. Every size and gap is a share of the photo's height (--z), measured from the original site */
 .hero{--z:max(100vh - 72px,540px);--z:max(100svh - 72px,540px);position:relative;padding:72px var(--gut) 0;overflow:clip;isolation:isolate;text-align:center}
 .hero .sky{position:absolute;left:0;top:72px;width:100%;height:calc(100% - 72px);object-fit:cover;object-position:50% 50%;z-index:-2}
 .hero::after{content:"";position:absolute;inset:72px 0 0;z-index:-1;background:radial-gradient(ellipse max(24vw,250px) 25% at 50% 70%,rgba(52,14,44,.5),rgba(52,14,44,0))}
 .hero .wrap{min-height:var(--z);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:start;justify-items:center}
-.crest{height:clamp(170px,31svh,400px);width:auto}.hero .crest{height:calc(var(--z)*.303);margin-top:calc(var(--z)*.196)}
+.crest{height:clamp(170px,31svh,400px);width:auto}.hero .crest{height:calc(var(--z)*.303);margin-top:calc(var(--z)*.196);filter:drop-shadow(0 0 7px rgba(50,10,30,.34)) drop-shadow(0 14px 28px rgba(50,10,30,.38))}
 .hero .title{grid-area:2/1;width:100%}.title h1 img{width:min(100%,var(--z)*.472);height:auto;margin:calc(var(--z)*.05) auto 0;filter:drop-shadow(0 1px 9px rgba(52,14,44,.45))}
 .title p{font-size:clamp(17px,var(--z)*.0245,26px);line-height:1.4;margin-inline:auto;text-shadow:0 1px 9px rgba(52,14,44,.7)}.when{margin-top:calc(var(--z)*.07)}
-.hero .acts{justify-content:center;margin-top:calc(var(--z)*.043)}.hero .btn.line{background:rgba(18,10,16,.72)}
-/* replay: matches the Skip button, at the right edge beside the main buttons; under them on narrow screens */
-.again{grid-area:2/1;align-self:end;justify-self:end;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;margin-bottom:4px;border-radius:3px;background:rgba(18,10,16,.72);border:1px solid rgba(255,243,224,.45);color:var(--cream);line-height:1;cursor:pointer;transition:border-color .2s,color .2s}.again:hover{border-color:var(--gold);color:var(--gold)}
+.hero .acts{justify-content:center;margin-top:calc(var(--z)*.043)}.hero .acts .btn{width:min(100%,250px);box-shadow:0 0 9px rgba(50,10,30,.34),0 12px 28px rgba(50,10,30,.5)}
 .strip{padding:0 var(--gut);border-bottom:1px solid var(--line);text-align:center}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(20px,3vw,44px);padding:30px 0 32px}
 dt{color:var(--soft);font-size:16px}.facts dd{font:400 clamp(20px,1.7vw,24px)/1.25 var(--serif);margin-top:4px;text-wrap:balance}
@@ -73,10 +73,11 @@ dt{color:var(--soft);font-size:16px}.facts dd{font:400 clamp(20px,1.7vw,24px)/1.
 .film-on .film{display:block}.film-on,.film-on body{overflow:hidden}
 .film canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s}
 .film.ready canvas{opacity:1}.film-land .film canvas{opacity:0;transition:opacity 1s}.film-land .film{background:transparent;transition:background 1s}
-.film-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:none;opacity:0;transition:opacity .5s}.film-out .film-mark{opacity:1}
+/* the logo in the film is 1.18 times the size of .hero .crest, and so is its shade: they match when it lands */
+.film-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:none;opacity:0;transition:opacity .5s;filter:drop-shadow(0 0 8.3px rgba(50,10,30,.34)) drop-shadow(0 16.5px 33px rgba(50,10,30,.38))}.film-out .film-mark{opacity:1}
 .film button{position:absolute;right:var(--gut);bottom:28px;min-height:44px;padding:0 20px;border-radius:3px;background:#120a10;border:1px solid rgba(255,243,224,.45);cursor:pointer;transition:opacity .3s}.film button:hover{border-color:var(--gold);color:var(--gold)}.film-land .film button{opacity:0}
-.film-on .hero .crest{opacity:0}.film-on:not(.arrived) .hero .title,.film-on:not(.arrived) .hero .again,.film-on:not(.arrived) .facts{opacity:0}
-.arrived .title,.arrived .again,.arrived .facts{animation:rise .9s .7s cubic-bezier(.2,.8,.2,1) backwards}.arrived .again,.arrived .facts{animation-delay:.9s}
+.film-on .hero .crest{opacity:0}.film-on:not(.arrived) .hero .title,.film-on:not(.arrived) .facts{opacity:0}
+.arrived .title,.arrived .facts{animation:rise .9s .7s cubic-bezier(.2,.8,.2,1) backwards}.arrived .facts{animation-delay:.9s}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 
 /* inner pages */
@@ -127,7 +128,6 @@ dt{color:var(--soft);font-size:16px}.facts dd{font:400 clamp(20px,1.7vw,24px)/1.
   .ranks ol{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}
   #deal{grid-template-columns:repeat(2,minmax(0,1fr))}#deal .mid{grid-column:1/-1;grid-row:1}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .again{grid-area:3/1;justify-self:center;margin:14px 0 20px}
   .foot .wrap{grid-template-columns:auto minmax(0,1fr)}.foot nav{grid-column:1/-1;justify-content:flex-start}
   .lead .crest{display:none}
 }
@@ -136,6 +136,7 @@ dt{color:var(--soft);font-size:16px}.facts dd{font:400 clamp(20px,1.7vw,24px)/1.
   .moves dl,.manners ul{grid-template-columns:minmax(0,1fr)}.ranks li{grid-template-columns:132px minmax(0,1fr)}
   .list div{grid-template-columns:8em minmax(0,1fr)}
   .gold{--h:112px}.silver{--n:2;--h:84px}.bronze{--h:60px}.bronze ul{grid-template-columns:repeat(auto-fill,128px)}.tier ul{gap:10px}.tier li>*{padding:0 8px}
-  .top{gap:6px;padding-inline:14px}.top .home img{height:42px}.top nav a{padding:0 7px;font-size:16px}.top nav a[href^="index"]{display:none}.top .btn{padding:0 14px;font-size:16px}
+  .top{gap:6px;padding-inline:14px}.top:has(.again){padding-right:46px}.again{right:2px;width:44px}.top .home img{height:42px}.top nav a{padding:0 7px;font-size:16px}.top nav a[href^="index"]{display:none}.top .btn{padding:0 14px;font-size:16px}
 }
+@media(max-width:359px){.again{display:none}.top:has(.again){padding-right:14px}}      /* no room: the footer has a replay link too */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
