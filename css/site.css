@@ -4,7 +4,7 @@
 /* One dark ground, one left edge, gold for what matters. The sunset appears once, behind the centered logo. */
 :root{color-scheme:dark;--ground:#120a10;--panel:#1d1219;--gold:#e8c26a;--gold2:#b98f45;--silver:#c9ced8;--bronze:#d6935f;--sun:#fde9bd;--cream:#fff3e0;--soft:#cdbbb4;--ink:#1c0f17;--line:rgba(255,232,204,.16);--serif:"Gilda Display",Georgia,"Times New Roman",serif;--gut:max(5vw,20px);--edge:clamp(14px,2.8vw,40px);--gap:clamp(36px,6vw,96px)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:96px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ground);color:var(--cream);font:400 17px/1.6 Figtree,"Avenir Next",Avenir,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
 h1{font-size:clamp(40px,5vw,68px)}h2{font-size:clamp(32px,3.4vw,46px)}h3{font-size:22px;line-height:1.25}
@@ -22,20 +22,27 @@ img,svg{display:block;max-width:100%}ul,ol,dl,dd{margin:0;padding:0;list-style:n
 .btn[aria-disabled=true]{cursor:default;background:none;border-color:var(--line);color:var(--soft)}
 .acts{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;margin-top:32px}.acts p{color:var(--soft)}
 
-.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:clamp(12px,2vw,28px);padding:14px var(--edge);background:var(--ground);border-bottom:1px solid transparent;transition:border-color .3s}
-.top.solid{border-color:var(--line)}
+/* the bar has no edge: a tall tint (::after) thins out below it, over a strip of blurred glass (::before).
+   Scrolling the home page sets --solid, how solid the tint is, and --brown, its color from the warm sky (0) to the page's brown (1).
+   Pages without the photo set --show instead, so the tint only appears once text starts to slide under the bar */
+.top{--solid:1;--brown:1;position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:clamp(12px,2vw,28px);padding:14px var(--edge) 15px}
+.top.glass{--solid:0;--brown:0}
+.top::before,.top::after{content:"";position:absolute;inset:0 0 auto;z-index:-1;pointer-events:none}
+.top::before{height:104px;-webkit-backdrop-filter:blur(14px) saturate(1.35);backdrop-filter:blur(14px) saturate(1.35);-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.top::after{height:216px;--c:calc(114 - 96*var(--brown)) calc(36 - 26*var(--brown)) calc(12 + 4*var(--brown));--a:calc((.75 + .225*var(--solid))*var(--show,1));background:linear-gradient(rgb(var(--c)/calc(var(--a)*1)),rgb(var(--c)/calc(var(--a)*0.98)) 60px,rgb(var(--c)/calc(var(--a)*0.88)) 80px,rgb(var(--c)/calc(var(--a)*0.68)) 102px,rgb(var(--c)/calc(var(--a)*0.45)) 125px,rgb(var(--c)/calc(var(--a)*0.25)) 148px,rgb(var(--c)/calc(var(--a)*0.11)) 172px,rgb(var(--c)/calc(var(--a)*0.03)) 194px,rgb(var(--c)/0))}
 .top .home{flex:none;margin-right:auto}.top .home img{height:44px;width:auto}
 .top nav{display:flex;gap:clamp(4px,1.6vw,20px)}.top nav a{display:flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none}
-.top nav a:hover{color:var(--gold)}.top nav a[aria-current]{color:var(--gold)}
+.top nav a:hover,.top nav a[aria-current]{color:rgb(calc(255 - 23*var(--solid)) calc(230 - 36*var(--solid)) calc(168 - 62*var(--solid)))}      /* gold, lighter while the bar is glass */
 .top .btn{min-height:42px;padding:0 20px}
 
 /* hero: the LA photo with the logo in front. Every size and gap is a share of the photo's height (--z), measured from the original site */
 .hero{--z:max(100vh - 72px,540px);--z:max(100svh - 72px,540px);position:relative;padding:72px var(--gut) 0;overflow:clip;isolation:isolate;text-align:center}
-.hero .sky{position:absolute;left:0;top:72px;width:100%;height:calc(100% - 72px);object-fit:cover;object-position:50% 50%;z-index:-2}
+.hero .sky{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:-2}
 /* over the photo: a soft shade behind the title, and the lower third melting into the page colour */
 .hero::after{content:"";position:absolute;inset:72px 0 0;z-index:-1;background:linear-gradient(rgba(18,10,16,0) 66%,rgba(18,10,16,0.06) 73%,rgba(18,10,16,0.24) 80%,rgba(18,10,16,0.52) 86%,rgba(18,10,16,0.82) 93%,rgba(18,10,16,0.96) 97%,var(--ground)),radial-gradient(ellipse max(24vw,250px) 25% at 50% 70%,rgba(52,14,44,.5),rgba(52,14,44,0))}
 .hero .wrap{min-height:var(--z);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:start;justify-items:center}
-/* replay icon: top right corner of the photo, with a tight shade so white shows on the pale sky.
+/* replay icon: top right corner of the photo, with a tight shade so white shows on the pale sky. It belongs to the bar, so the
+   tint stays behind it, and it fades out as soon as the photo starts to scroll.
    The arrow is 13px inside its button, so its right edge lines up with Register in the bar above */
 .again{position:absolute;top:calc(72px + var(--edge) - 13px);right:calc(var(--edge) - 13px);display:grid;place-items:center;width:48px;height:48px;padding:0;background:none;border:0;color:#fff;cursor:pointer}
 .again svg{width:28px;height:28px;stroke-width:2.2;filter:drop-shadow(0 0 1px rgba(50,10,30,.85)) drop-shadow(0 0 2.5px rgba(50,10,30,.7)) drop-shadow(0 2px 10px rgba(50,10,30,.5));transition:transform .2s}.again:hover svg{transform:scale(1.14)}

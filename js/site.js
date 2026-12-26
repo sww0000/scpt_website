@@ -2,7 +2,10 @@
 {
   const C = window.SCPT || {}, $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
-  const head = document.querySelector('.top'), onScroll = () => head.classList.toggle('solid', scrollY > 24);
+  // over the photo the bar is warm glass; scrolling deepens it and turns it the page's brown by the time the photo ends
+  const head = document.querySelector('.top'), hero = document.querySelector('.hero'), ease = v => { v = Math.min(1, Math.max(0, v)); return v * v * (3 - 2 * v); };
+  const again = document.querySelector('.again');
+  const onScroll = () => { if (!hero) return head.style.setProperty('--show', ease(scrollY / 90).toFixed(3)); const h = hero.offsetHeight, left = Math.max(0, 1 - scrollY / 70); again.style.opacity = left; again.style.visibility = left ? '' : 'hidden'; head.style.setProperty('--solid', ease(scrollY / (h * 0.4)).toFixed(3)); head.style.setProperty('--brown', ease(scrollY / (h - 100)).toFixed(3)); };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   $$('[data-fill]').forEach(e => { const v = C[e.dataset.fill]; if (v) { e.replaceChildren(...v.split(/(\S+-\S+)/).map(w => /\S-\S/.test(w) ? el('span', 'keep', w) : w)); e.classList.remove('tba'); } });   // no line breaks inside “No-Limit”

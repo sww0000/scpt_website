@@ -43,8 +43,8 @@ function cardMaterials(stage, path) {
 }
 // Real riffles are not perfectly even: cards fall in ones, twos and the odd three. Listed from the bottom card up.
 const ORDER = (() => { const runs = ['1211211131121121121', '1121112112113112121'], n = [0, 0], out = []; for (let i = 0; i < runs[0].length; i++) for (const s of [0, 1]) for (let c = +runs[s][i]; c--;) out.push({ left: s === 1, k: n[s]++ }); return out; })();
-const APART = 5.2, MEET = 4.54, TUCK = 4.1, CURL = 1.76, U0 = 0.55, POW = 2.2, ARCH = 1.3;    // distances of the outer ends from the centre; lift of the inner ends; height of the bridge
-const FALL = 0.125, POUR = 0.2, BRIDGE = 3.18, FAN = 4.06, WIDTH = 0.5, END = 0.4;      // END: the chip drop runs this much later than when it was first made, and is otherwise unchanged
+const APART = 5.2, MEET = 4.82, TUCK = 4.1, CURL = 0.75, U0 = 0.3, POW = 2, ARCH = 0.66;    // distances of the outer ends from the centre; lift of the inner ends (more looks floppy; the lower it is, the further apart the halves must MEET); height of the bridge
+const FALL = 0.1, POUR = 0.17, BRIDGE = 3.18, FAN = 4.06, WIDTH = 0.5, END = 0.4;      // END: the chip drop runs this much later than when it was first made, and is otherwise unchanged
 const DROPS = (() => { let t = 1.34; return ORDER.map((_, j) => { const at = t; t += 0.0205 * (1 + 0.1 * Math.sin(j * 2.4)) + 0.014 * Math.exp(-j / 4); return at; }); })();
 const release = (tau, time, p) => tau <= 0 ? 1 : tau >= time ? 0 : 1 - Math.pow(tau / time, p);     // let go, speed up, land
 const softMin = (a, b, w) => { const h = Math.max(w - Math.abs(a - b), 0); return Math.min(a, b) - h * h / (4 * w); };
@@ -56,14 +56,14 @@ export function cards(stage) {
   const chips = stage.chips(LOGO.map(l => l[0])), m = new T.Matrix4(), unit = V(1, 1, 1), chipAt = new Float32Array(4);
   return { duration: 7.0 + END, still: 1.9, pose: { path, place, chipAt, ORDER, M, NC, CL, CT, TH, FAN },
     frame(t) {
-      const cut = seg(t, 0.12, 0.84, inOut), up = seg(t, 0.06, 0.4), down = seg(t, 0.56, 0.94), curl = seg(t, 0.82, 1.26) * (1 + Math.sin(t * 9) * 0.004), meet = seg(t, 0.9, 1.3), push = seg(t, 2.6, 2.95), arch = seg(t, 2.8, 3.14), square = seg(t, 3.6, 4.03, inOut);
+      const cut = seg(t, 0.12, 0.84, inOut), up = seg(t, 0.06, 0.4), down = seg(t, 0.56, 0.94), curl = seg(t, 0.82, 1.26) * (1 + Math.sin(t * 9) * 0.004), meet = seg(t, 0.9, 1.3), push = seg(t, 2.56, 2.95), arch = seg(t, 2.8, 3.14), square = seg(t, 3.6, 4.03, inOut);
       // where the outer ends sit: apart, together for the riffle, tucked in, squeezed so the deck arches, then squared up
       let X = lerp(lerp(lerp(CL / 2, APART, cut), MEET, meet), TUCK, push); { const F = X; for (let i = 0; i < 4; i++) X = F - (Math.PI * ARCH * arch) ** 2 / (16 * X); } X = lerp(X, CL / 2, square);
-      const inner = 2 * X - CL - 0.1, start = inner - 2.2;                                           // the two halves interleave beyond `inner`, so the pile there is twice as thick
+      const inner = 2 * X - CL - 0.1, start = inner - 3;                                           // the two halves interleave beyond `inner`, so the pile there is twice as thick
       const out = seg(t, FAN, FAN + 0.62), sweep = lerp(-WIDTH, Math.PI * 2 + WIDTH, seg(t, FAN + 0.08, FAN + 1.6, k => (1 - Math.cos(Math.PI * k)) / 2)), iris = Math.pow(clamp((t - END - 5.65) / 1.35), 2.2), rad = lerp(-CL / 2, 0.98, out) + iris * 15;
       for (let j = 0; j < NC; j++) {
         const { left, k } = ORDER[j], held = t < DROPS[0] ? 1 : release(t - DROPS[j], FALL, 1.8), rest = 1 - held, a = CURL * curl * held, tau = t - BRIDGE - 51 * 0.0095 - POUR;
-        const b = ARCH * arch * release(t - BRIDGE - j * 0.0095, POUR, 1.7) + (tau > 0 ? 0.05 * (j / 51) ** 6 * Math.exp(-11 * tau) * Math.abs(Math.sin(tau * 22)) * (1 - square) : 0);
+        const b = ARCH * arch * release(t - BRIDGE - j * 0.0095, POUR, 1.7) + (tau > 0 ? 0.015 * (j / 51) ** 6 * Math.exp(-11 * tau) * Math.abs(Math.sin(tau * 22)) * (1 - square) : 0);
         const hold = left ? (1 - down) * (HALF * PITCH + 0.42 * up) : 0, tilt = left ? 0.085 * up * (1 - down) : 0, loose = 1 - 0.6 * square, bB = Math.PI / (2 * X);
         const slope = u => { const v = u > U0 ? (u - U0) / (CL - U0) : 0, r = clamp((u - start) / (inner - start)); return tilt + (v ? a * POW * Math.pow(v, POW - 1) / (CL - U0) : 0) + b * bB * Math.cos(bB * u) + (inner <= 0 ? 0 : PITCH * (j - k) * rest * 6 * r * (1 - r) / (inner - start)); };
         const height = (u, sl) => { const v = u > U0 ? (u - U0) / (CL - U0) : 0, r = inner <= 0 ? 1 : clamp((u - start) / (inner - start)); return hold + tilt * u + (v ? a * Math.pow(v, POW) : 0) + b * Math.sin(bB * u) + PITCH * (k + (j - k) * rest * r * r * (3 - 2 * r)) * Math.hypot(1, sl); };      // steeper cards need more height for the same thickness
