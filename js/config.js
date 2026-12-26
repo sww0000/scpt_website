@@ -7,7 +7,7 @@ window.SCPT = {
   // Event details
   prizes: '$10K+ in cash',
   format: 'Two-day No-Limit Hold’em',
-  entry: 'Free, with hotel and travel covered',
+  entry: 'Free, hotel covered and travel reimbursed',
   eligibility: 'US college students',
   deadline: '2027-02-07T23:59:00-08:00',
 

@@ -24,12 +24,12 @@ async function play(e) {
     const DURATION = scene.duration;
     let r = 0;
     const fit = () => { const w = innerWidth, h = innerHeight; r = crest.getBoundingClientRect().width / 3.84 * 1.18; scene.resize(w, h, Math.min(devicePixelRatio || 1, 2, Math.sqrt(4.2e6 / (w * h))), r); mark.style.width = 3.84 * r + 'px'; };
-    fit(); addEventListener('resize', fit); scene.render(0); await wait(60); if (!live()) return; stage.classList.add('ready');
+    fit(); addEventListener('resize', fit); scene.render(Math.max(0, scene.start)); await wait(60); if (!live()) return; stage.classList.add('ready');
 
-    let t = -0.35, last = performance.now(), slow = 0, frames = 0;
+    let t = scene.start, last = performance.now(), slow = 0, frames = 0;
     await new Promise(done => { const tick = now => {
       if (!live()) return done();
-      const dt = (now - last) / 1000; last = now; t += Math.min(dt, 0.05); frames++;
+      const dt = (now - last) / 1000; last = now; t += Math.min(dt, 0.05) * scene.pace(t); frames++;
       if (dt > 0.045 && ++slow === 12 && frames < 40) scene.resize(innerWidth, innerHeight, 0.8, r);   // slow GPU: fewer pixels
       scene.render(Math.max(0, Math.min(t, DURATION))); if (t >= DURATION - 0.55) root.classList.add('film-out');    // chips dissolve into the vector logo
       t < DURATION ? requestAnimationFrame(tick) : done();
@@ -40,7 +40,7 @@ async function play(e) {
     // the logo travels to its place in the hero while the table fades to the page
     const a = mark.getBoundingClientRect(), b = crest.getBoundingClientRect();
     root.classList.add('film-land', 'arrived');
-    await mark.animate([{ transform: 'translate(-50%,-50%)' }, { transform: `translate(-50%,-50%) translate(${b.x + b.width / 2 - a.x - a.width / 2}px,${b.y + b.height / 2 - a.y - a.height / 2}px) scale(${b.width / a.width})` }], { duration: 1050, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' }).finished.catch(() => {});
+    await mark.animate([{ transform: 'translate(-50%,-50%)' }, { transform: `translate(-50%,-50%) translate(${b.x + b.width / 2 - a.x - a.width / 2}px,${b.y + b.height / 2 - a.y - a.height / 2}px) scale(${b.width / a.width})` }], { duration: 700, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' }).finished.catch(() => {});
     if (live()) leave();
   } catch (e) { console.warn('Intro skipped:', e); if (live()) leave(); }
   finally { scene?.dispose(); }

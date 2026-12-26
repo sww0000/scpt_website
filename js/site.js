@@ -30,6 +30,13 @@
     });
   }
 
+  // the royal flush spreads out from the ace each time it scrolls into view, and restacks once it is fully out of sight
+  const fan = document.querySelector('#fan');
+  if (fan && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    fan.classList.add('wait');
+    new IntersectionObserver(es => { const e = es[es.length - 1]; if (e.intersectionRatio > .58) fan.classList.remove('wait'); else if (!e.isIntersecting) fan.classList.add('wait'); }, { threshold: [0, .6] }).observe(fan);
+  }
+
   const team = document.querySelector('#team');
   if (team && C.team?.length) { team.hidden = false; const ul = team.querySelector('ul'); C.team.forEach(p => { const li = el('li'); li.append(el('b', '', p.name), el('span', '', p.role || '')); ul.append(li); }); }
 }
