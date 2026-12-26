@@ -74,7 +74,8 @@ dt{color:var(--soft);font-size:16px}.facts dd{font:400 clamp(20px,1.7vw,24px)/1.
 
 /* tutorial teaser */
 .learn{overflow:clip}.learn .two{align-items:center}
-.fan{position:relative;height:clamp(230px,25vw,320px)}.fan .card{position:absolute;left:50%;bottom:0;width:clamp(116px,12.5vw,164px);margin-left:calc(clamp(116px,12.5vw,164px)/-2);transform-origin:50% 128%;transform:rotate(calc(var(--i)*13deg));transition:transform .95s cubic-bezier(.3,.05,.15,1) calc((var(--i) + 2)*50ms)}
+/* the tilted cards hang about a quarter of a card's width below the box, so the margin gives that space back above the footer line */
+.fan{--w:clamp(116px,12.5vw,164px);position:relative;height:clamp(230px,25vw,320px);margin-bottom:calc(var(--w)*.26)}.fan .card{position:absolute;left:50%;bottom:0;width:var(--w);margin-left:calc(var(--w)/-2);transform-origin:50% 128%;transform:rotate(calc(var(--i)*13deg));transition:transform .95s cubic-bezier(.3,.05,.15,1) calc((var(--i) + 2)*50ms)}
 /* until the fan is on screen its cards wait in a neat stack under the ace; then they spread out, the ten leading */
 .fan.wait .card{transform:rotate(calc(26deg - (2 - var(--i))*.5deg));transition:none}
 .card{filter:drop-shadow(0 6px 12px rgba(8,2,6,.4));height:auto;aspect-ratio:5/7}
